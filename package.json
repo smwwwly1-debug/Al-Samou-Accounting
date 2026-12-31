@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "android:sync": "npm run build && cap sync android",
-    "build:keygen": "vite build --config keygen-app/vite.config.js"
+    "build:keygen": "vite build --config keygen-app/vite.config.js",
+    "test": "node --test src/*.test.js"
   },
   "dependencies": {
     "dexie": "^4.0.8",
