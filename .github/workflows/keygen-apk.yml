@@ -28,9 +28,9 @@ jobs:
       - name: Build key generator web app
         run: npm run build:keygen
       - name: Add Android platform
-        run: npx cap add android --config capacitor.keygen.config.json
+        run: npx cap --config capacitor.keygen.config.json add android
       - name: Sync Android project
-        run: npx cap sync android --config capacitor.keygen.config.json
+        run: npx cap --config capacitor.keygen.config.json sync android
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
