@@ -1,7 +1,8 @@
 // Offline signed licenses + encrypted local trial state.
 // Note: a fully offline browser cannot provide hardware-backed, tamper-proof time.
 export const PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
-REPLACE_WITH_VENDOR_PUBLIC_KEY
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7fQ7YPyo2SnPSUWSSYKeHidPti3T
+sIO06t+qJ9VUddi2Mz1Ycsmqw52JnUeU5xFpkug2NTMxfcX8tWJ5xqsuRg==
 -----END PUBLIC KEY-----`;
 const DB_NAME='AlSamouLicenseVault', STORE='vault', KEY_ID='aes-key', STATE_ID='trial-state';
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
