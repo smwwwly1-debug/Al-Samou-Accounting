@@ -1,4 +1,5 @@
 name: Build Android APK
+# Build the main accounting application, not the key generator.
 on:
   workflow_dispatch:
   push:
