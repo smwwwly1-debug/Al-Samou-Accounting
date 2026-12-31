@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {db,money,today} from './db.js';
-import {Plus,Trash2,Printer,Save,RefreshCw,Shield,ClipboardList,Package,Receipt,Wallet,ChartNoAxesCombined,Users,FileText} from 'lucide-react';
+import {Plus,Trash2,Printer,Save,RefreshCw,Shield,ClipboardList,Package,Receipt,Wallet,BarChart3,Users,FileText} from 'lucide-react';
 
 const tabs=[['invoices','فواتير متعددة الأصناف',Receipt],['vouchers','سندات القبض والصرف',Wallet],['debts','الديون وكشوف الحساب',Users],['reports','التقارير المالية',ChartNoAxesCombined],['stock','الجرد وحركة المخزون',Package],['users','المستخدمون والصلاحيات',Shield],['audit','سجل العمليات',ClipboardList],['print','التقارير والطباعة',Printer]];
 const roles={مدير:['all'],محاسب:['invoices','vouchers','debts','reports','print'],مستودع:['stock','reports','print'],مشاهد:['reports','print']};
