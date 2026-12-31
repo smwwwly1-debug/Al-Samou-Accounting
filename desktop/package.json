@@ -1,0 +1,17 @@
+{
+  "name": "al-samou-accounting-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Al-Samou Accounting and Warehouses for Windows",
+  "main": "main.cjs",
+  "scripts": { "dist:win": "electron-builder --win nsis" },
+  "devDependencies": { "electron": "^35.0.0", "electron-builder": "^26.0.12" },
+  "build": {
+    "appId": "com.alsamou.accounting",
+    "productName": "Al-Samou Accounting",
+    "directories": { "output": "release" },
+    "files": ["main.cjs", "app/**/*"],
+    "win": { "target": ["nsis"], "artifactName": "Al-Samou-Accounting-Setup.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}
