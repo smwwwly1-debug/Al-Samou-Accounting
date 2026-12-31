@@ -24,3 +24,24 @@
  .print-summary strong{display:block;border-top:1px solid #333;padding-top:9px;font-size:14pt}
  .print-thanks{text-align:center;margin-top:35px;border-top:1px dashed #777;padding-top:12px}
 }
+
+
+/* Usability and print refinements */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #56bfa9;outline-offset:2px}
+button{transition:filter .15s ease,transform .15s ease}
+button:hover{filter:brightness(.97)}
+button:active{transform:translateY(1px)}
+.invoice-live-total{display:grid;gap:5px;background:#f0f8f6;border:1px solid #cdebe3;border-radius:10px;padding:12px 14px;margin:16px 0;color:#315b54}
+.invoice-live-total strong{font-size:22px;color:#087b60}
+.invoice-live-total small{color:#65857e}
+@media(max-width:640px){.table-wrap table{min-width:680px}.panel-head>.primary{width:100%}.actions>*{flex:1}.modal{padding:16px}.field input,.field select{min-height:44px}}
+@media print{
+ .invoice-preview,.invoice-preview *{visibility:visible!important}
+ .invoice-preview{position:absolute!important;top:0!important;right:0!important;left:0!important;margin:0 auto!important;box-shadow:none!important;border:0!important}
+ .invoice-preview.thermal80{width:80mm!important;max-width:80mm!important;padding:2mm!important}
+ .invoice-preview.thermal58{width:58mm!important;max-width:58mm!important;padding:1.5mm!important}
+ .invoice-preview.thermal80 table,.invoice-preview.thermal58 table{min-width:0!important;width:100%!important}
+ .invoice-preview.thermal80 th,.invoice-preview.thermal80 td,.invoice-preview.thermal58 th,.invoice-preview.thermal58 td{font-size:8pt!important;padding:3px 2px!important}
+ .invoice-preview.A5{width:148mm!important;max-width:148mm!important}
+ .invoice-preview.A4{width:210mm!important;max-width:210mm!important}
+}
