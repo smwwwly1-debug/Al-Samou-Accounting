@@ -21,7 +21,6 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force technician/app | Out-Null
           Copy-Item technician/index.html,technician/app.js,technician/style.css,technician/main.cjs technician/app/ -Force
-          Copy-Item technician/main.cjs technician/main.cjs -Force
       - name: Install dependencies
         working-directory: technician
         run: npm install --no-audit --no-fund
