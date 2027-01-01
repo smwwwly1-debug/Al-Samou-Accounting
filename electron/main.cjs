@@ -1,7 +1,9 @@
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, shell, dialog } = require('electron');
+const fs = require('node:fs');
 const path = require('node:path');
 
 function createWindow() {
+  const appHtml = path.join(app.getAppPath(), 'dist', 'app.html');
   const win = new BrowserWindow({
     width: 1440,
     height: 920,
@@ -23,8 +25,18 @@ function createWindow() {
     if (url.startsWith('https://') || url.startsWith('http://')) shell.openExternal(url);
     return { action: 'deny' };
   });
-  // Load the React accounting app; index.html is the public download website.
-  win.loadFile(path.join(__dirname, '..', 'dist', 'app.html'));
+
+  // Always open the packaged React app, not the public download page.
+  if (!fs.existsSync(appHtml)) {
+    dialog.showErrorBox('تعذر تشغيل السمعو', 'ملفات البرنامج غير مكتملة. أعد تثبيت أحدث نسخة من الموقع الرسمي.');
+    app.quit();
+    return;
+  }
+
+  win.loadFile(appHtml).catch((error) => {
+    dialog.showErrorBox('تعذر تشغيل السمعو', 'حدث خطأ أثناء فتح البرنامج: ' + (error?.message || String(error)));
+    app.quit();
+  });
 }
 
 app.whenReady().then(() => {
