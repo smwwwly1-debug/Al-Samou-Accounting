@@ -143,3 +143,59 @@ tbody tr:hover td{background:#f8fcfb}
 .modal{box-shadow:0 24px 80px #061b2c45}
 @media(min-width:1100px){main{padding-bottom:28px}.side{width:274px}.welcome{min-height:164px}.panel{border-radius:16px}.stat{border-radius:15px}}
 @media(max-width:900px){.side.open{box-shadow:-18px 0 45px #061b2c55}.welcome:after{opacity:.55}}
+
+
+/* Windows desktop ERP layout inspired by the supplied reference */
+@media(min-width:1100px){
+  body{background:#dfe3e7}
+  .app{display:block;min-height:100vh;background:#f7f8fa;padding-top:112px}
+  .side,.side.collapsed{
+    position:fixed;inset:0 0 auto 0;width:100%;height:112px;
+    padding:8px 14px;display:flex;flex-direction:row;align-items:center;
+    gap:18px;background:#f0f1f2;color:#263746;border:0;border-bottom:1px solid #b9c2ca;
+    box-shadow:0 2px 7px #172b4018;z-index:8
+  }
+  .brand,.side.collapsed .brand{padding:0 8px 0 0;gap:9px;min-width:205px}
+  .brand-icon{width:38px;height:38px;border-radius:5px;background:#0876c9;color:#fff}
+  .brand b{font-size:16px;color:#173b57}
+  .brand small{font-size:11px;color:#657786}
+  .side nav{display:flex;flex:1;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap}
+  .side nav button,.side.collapsed nav button{
+    display:flex;justify-content:center;gap:6px;padding:10px 11px;
+    border:1px solid transparent;border-radius:4px;color:#24445e;font-size:13px;
+    background:transparent;white-space:nowrap
+  }
+  .side nav button.active,.side nav button:hover{
+    color:#075b9b;background:#dcecf8;border-color:#9bc5e5
+  }
+  .side-foot,.side.collapsed .side-foot{display:none}
+  main,.sidebar-collapsed main{
+    margin:0!important;width:100%!important;max-width:none;padding:0 18px 18px;
+    min-height:calc(100vh - 112px);background:#f7f8fa
+  }
+  header{
+    height:48px;margin:0 -18px 16px;padding:0 20px;
+    background:#0874bd;color:#fff;border:0;box-shadow:0 2px 4px #0002
+  }
+  header .muted{color:#e2f2ff}
+  header h1{font-size:17px;margin:0;color:#fff}
+  header .online{color:#e3fff3}
+  .desktop-collapse,.menu{display:none!important}
+  .welcome{border-radius:4px;padding:16px 20px;background:linear-gradient(100deg,#126eb0,#248bc5)}
+  .welcome h2{font-size:20px;margin:4px 0}
+  .welcome p{font-size:12px}
+  .stats{gap:10px;margin:12px 0}
+  .stat,.panel{border-radius:4px;box-shadow:none;border:1px solid #cfd8df}
+  .stat{padding:12px 15px}
+  .stat strong{font-size:21px;margin:7px 0 3px}
+  .panel{padding:15px;margin-bottom:12px}
+  .panel h3{font-size:15px}
+  .quick{gap:8px}
+  .quick button{border-radius:4px;text-align:right;background:#fff;border:1px solid #c8d5df;padding:13px 15px;color:#155b8e}
+  .modal{border-radius:5px}
+  footer{padding:14px}
+}
+@media(min-width:1100px) and (max-width:1350px){
+  .brand,.side.collapsed .brand{min-width:175px}
+  .side nav button{padding:9px 7px;font-size:12px}
+}
