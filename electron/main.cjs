@@ -23,7 +23,8 @@ function createWindow() {
     if (url.startsWith('https://') || url.startsWith('http://')) shell.openExternal(url);
     return { action: 'deny' };
   });
-  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+  // Load the React accounting app; index.html is the public download website.
+  win.loadFile(path.join(__dirname, '..', 'dist', 'app.html'));
 }
 
 app.whenReady().then(() => {
