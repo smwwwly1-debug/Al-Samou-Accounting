@@ -41,11 +41,9 @@ async function activeSession() {
   return session;
 }
 async function companyId(token) {
-  let id = localStorage.getItem(COMPANY_KEY);
-  if (id) return id;
-  id = await request('/rest/v1/rpc/create_company', {
-    method: 'POST', token, body: { company_name: 'السمعو للمحاسبة والمستودعات' }
-  });
+  const rows = await request('/rest/v1/company_members?select=company_id&limit=1', { token });
+  const id = rows?.[0]?.company_id;
+  if (!id) throw new Error('لم يتم إنشاء مؤسسة لهذا الحساب. سجّل الخروج وأنشئ حساباً جديداً أو تواصل مع الدعم.');
   localStorage.setItem(COMPANY_KEY, id);
   return id;
 }
