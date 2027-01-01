@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "android:sync": "npm run build && cap sync android",
+    "android:sync": "vite build --config vite.android.config.js && node -e \"require('node:fs').copyFileSync('dist/app.html','dist/index.html')\" && cap sync android",
     "build:keygen": "vite build --config keygen-app/vite.config.js",
     "test": "node --test src/*.test.js",
     "desktop:dev": "npm run build && electron .",
@@ -35,32 +35,10 @@
   "build": {
     "appId": "com.alsamou.accounting",
     "productName": "Al-Samou Accounting",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "electron/main.cjs",
-      "package.json"
-    ],
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/main.cjs", "package.json"],
     "asar": true,
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "artifactName": "Al-Samou-Accounting-Setup.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "السمعو للمحاسبة والمستودعات"
-    }
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "artifactName": "Al-Samou-Accounting-Setup.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "السمعو للمحاسبة والمستودعات" }
   }
 }
