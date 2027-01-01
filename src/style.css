@@ -102,3 +102,44 @@ button:active{transform:translateY(1px)}
 .invoice-item-result b{white-space:nowrap;font-size:12px}
 .selected-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(30,140,90,.09);font-size:13px}
 .selected-item button{border:0;background:transparent;color:var(--primary,#16845b);font-weight:700;cursor:pointer}
+
+
+/* Al-Samou unified ERP workspace refresh */
+:root{--samou-ink:#102b46;--samou-teal:#16a88f;--samou-line:#e3eaf0;--samou-canvas:#f4f7fa}
+body{background:var(--samou-canvas);color:#19364d}
+.app{background:radial-gradient(ellipse at 72% -12%,#e3f2f0 0,transparent 38%),var(--samou-canvas)}
+.side{background:linear-gradient(165deg,#102b46 0%,#0b2238 100%);border-left:1px solid #ffffff12;box-shadow:-12px 0 34px #0a213012}
+.brand{padding-bottom:26px;border-bottom:1px solid #ffffff14;margin-bottom:18px}
+.brand-icon{background:linear-gradient(145deg,#2bd0ad,#13a68e);box-shadow:0 8px 22px #13a68e35;border:1px solid #ffffff35}
+.side nav{gap:5px}
+.side nav button{position:relative;border:1px solid transparent;transition:background .18s,border-color .18s,transform .18s}
+.side nav button.active{background:linear-gradient(90deg,#1b4969,#205777);border-color:#ffffff12;box-shadow:inset -3px 0 #27c5a5;color:#fff}
+.side nav button:hover{background:#ffffff12;transform:translateX(-2px)}
+header{border-bottom-color:#e0e8ee}
+header h1{font-weight:800;letter-spacing:-.3px;color:#173b56}
+.online{background:#e5f7f1;border:1px solid #c6ebdf;border-radius:30px;padding:7px 12px;font-weight:700}
+.welcome{position:relative;overflow:hidden;background:linear-gradient(115deg,#102b46 0%,#164969 62%,#177b79 100%);box-shadow:0 14px 34px #102b4620}
+.welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff18;border-radius:50%;left:-65px;top:-135px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.welcome>div,.welcome>button{position:relative;z-index:1}
+.welcome>span{font-weight:700}
+.welcome .primary{background:#36d0ad;color:#073b3a;box-shadow:0 7px 18px #061e2a35}
+.stat{position:relative;overflow:hidden;border:1px solid #e3ebf0;box-shadow:0 5px 18px #173b5608;transition:transform .18s,box-shadow .18s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 12px 24px #173b5612}
+.stat:after{content:"";position:absolute;top:0;right:0;width:4px;height:100%;background:#1bb99a}
+.stat strong{font-weight:800;letter-spacing:.2px}
+.panel{border-color:#e4ebf0;box-shadow:0 5px 20px #173b5608}
+.panel-head h3,.panel>h3{font-weight:800;color:#173b56}
+.quick button{border-color:#e1e9ef;box-shadow:0 4px 12px #173b5606;transition:transform .18s,border-color .18s}
+.quick button:hover{border-color:#9bd9ca;transform:translateY(-2px);background:#f8fffd}
+.primary{background:linear-gradient(135deg,#20b99b,#13a88f);color:#063a37;box-shadow:0 4px 12px #16a88f20}
+.primary:hover{filter:brightness(1.04)}
+.secondary{border:1px solid #e1e8ee}
+.search:focus-within{border-color:#69cbb6;box-shadow:0 0 0 3px #16a88f15;background:#fff}
+table thead th{color:#587184;background:#f7fafc}
+tbody tr:hover td{background:#f8fcfb}
+.badge{font-weight:800}
+.notice{border:1px solid #bce8d9;box-shadow:0 4px 12px #0e8b6810}
+.field input:focus,.field select:focus{border-color:#55bda8;box-shadow:0 0 0 3px #16a88f15;outline:0}
+.modal{box-shadow:0 24px 80px #061b2c45}
+@media(min-width:1100px){main{padding-bottom:28px}.side{width:274px}.welcome{min-height:164px}.panel{border-radius:16px}.stat{border-radius:15px}}
+@media(max-width:900px){.side.open{box-shadow:-18px 0 45px #061b2c55}.welcome:after{opacity:.55}}
