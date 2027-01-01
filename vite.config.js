@@ -1,1 +1,16 @@
-import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({plugins:[react()],base:'./'});
+import {defineConfig} from 'vite';
+import react from '@vitejs/plugin-react';
+import {resolve} from 'node:path';
+
+export default defineConfig({
+  plugins:[react()],
+  base:'./',
+  build:{
+    rollupOptions:{
+      input:{
+        website:resolve(process.cwd(),'index.html'),
+        app:resolve(process.cwd(),'app.html')
+      }
+    }
+  }
+});
