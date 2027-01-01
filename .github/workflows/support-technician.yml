@@ -1,0 +1,43 @@
+name: Build Support Technician for Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'technician/**'
+      - '.github/workflows/support-technician.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force technician/app | Out-Null
+          Copy-Item technician/index.html,technician/app.js,technician/style.css,technician/main.cjs technician/app/ -Force
+          Copy-Item technician/main.cjs technician/main.cjs -Force
+      - name: Install dependencies
+        working-directory: technician
+        run: npm install --no-audit --no-fund
+      - name: Build installer
+        working-directory: technician
+        run: npm run dist
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Al-Samou-Support-Technician-Windows
+          path: technician/release/Al-Samou-Support-Technician-Setup.exe
+          if-no-files-found: error
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "support-technician-${{ github.run_number }}"
+          gh release create $tag technician/release/Al-Samou-Support-Technician-Setup.exe --title "Al-Samou Support Technician ${{ github.run_number }}" --notes "Support technician diagnostic intake app."
