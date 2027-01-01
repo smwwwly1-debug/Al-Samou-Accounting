@@ -8,8 +8,60 @@ function msg(t){setNotice(t);setTimeout(()=>setNotice(''),3000)}
 async function saveItem(e){e.preventDefault();const row={...form,qty:Number(form.qty||0),cost:Number(form.cost||0),price:Number(form.price||0),min:Number(form.min||0),updatedAt:new Date().toISOString()};await db.items.add(row);setForm({});setModal('');await refresh();msg('تم حفظ المادة')}
 async function saveContact(e){e.preventDefault();await db.contacts.add({...form,balance:0});setForm({});setModal('');await refresh();msg('تم حفظ الحساب')}
 async function saveInvoice(e){e.preventDefault();try{const item=await db.items.get(Number(form.itemId));const qty=Number(form.qty),price=Number(form.price),paid=Number(form.paid||0),type=form.type||'بيع',date=form.date||today();if(!item){msg('اختر مادة صحيحة أولاً');return}if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(price)||price<0||!Number.isFinite(paid)||paid<0){msg('تحقق من الكمية والسعر والمبلغ المدفوع');return}if(type==='بيع'&&qty>Number(item.qty||0)){msg('الكمية المتوفرة غير كافية');return}const total=qty*price,remaining=total-paid;if(!Number.isFinite(total)){msg('قيمة الفاتورة غير صالحة');return}await db.transaction('rw',db.items,db.invoices,db.movements,db.contacts,async()=>{const fresh=await db.items.get(item.id);if(type==='بيع'&&qty>Number(fresh.qty||0))throw new Error('STOCK');const delta=type==='شراء'?qty:-qty,newQty=Number(fresh.qty||0)+delta;const id=await db.invoices.add({number:'S-'+Date.now(),type,contactId:Number(form.contactId)||null,itemId:fresh.id,itemName:fresh.name,qty,price,total,paid,remaining,date});await db.items.update(fresh.id,{qty:newQty,...(type==='شراء'?{cost:price}:{})});await db.movements.add({itemId:fresh.id,type,date,qty:Math.abs(qty),balance:newQty,reference:id});if(form.contactId&&remaining!==0){const c=await db.contacts.get(Number(form.contactId));if(c)await db.contacts.update(c.id,{balance:(Number(c.balance)||0)+(type==='شراء'?-remaining:remaining)})}});setForm({});setModal('');await refresh();msg('تم حفظ الفاتورة وتحديث المخزون والحساب')}catch(err){msg(err?.message==='STOCK'?'الكمية المتوفرة تغيرت؛ حدّث البيانات وحاول مجدداً':'تعذر حفظ الفاتورة؛ تحقق من البيانات وحاول مجدداً')}}
-async function backup(){const data={items:await db.items.toArray(),contacts:await db.contacts.toArray(),invoices:await db.invoices.toArray(),movements:await db.movements.toArray(),vouchers:await db.vouchers.toArray(),settings:await db.settings.toArray(),version:1};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='al-samou-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
-async function restore(e){const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());await db.transaction('rw',[db.items,db.contacts,db.invoices,db.movements,db.vouchers,db.settings],async()=>{for(const t of ['items','contacts','invoices','movements','vouchers','settings'])if(Array.isArray(d[t])){await db[t].clear();await db[t].bulkAdd(d[t])}});await refresh();msg('تمت استعادة النسخة')}catch{msg('ملف النسخة غير صالح')}}
+async function backup(){
+  try {
+    const tableNames = db.tables.map(table => table.name);
+    const data = {};
+    for (const name of tableNames) data[name] = await db.table(name).toArray();
+    const payload = {
+      product: 'السمعو للمحاسبة والمستودعات',
+      format: 'al-samou-full-backup',
+      formatVersion: 2,
+      exportedAt: new Date().toISOString(),
+      databaseVersion: db.verno,
+      tables: data
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'al-samou-full-backup-' + today() + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    msg('تم تصدير نسخة احتياطية كاملة لجميع أقسام النظام');
+  } catch (error) {
+    msg('تعذر إنشاء النسخة الاحتياطية؛ لم يتم تغيير بياناتك');
+  }
+}
+async function restore(e){
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    if (file.size > 100 * 1024 * 1024) throw new Error('SIZE');
+    const parsed = JSON.parse(await file.text());
+    const data = parsed?.format === 'al-samou-full-backup' ? parsed.tables : parsed;
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('FORMAT');
+    const allowedTables = new Set(db.tables.map(table => table.name));
+    const entries = Object.entries(data).filter(([name]) => allowedTables.has(name));
+    if (!entries.length || entries.some(([, rows]) => !Array.isArray(rows))) throw new Error('FORMAT');
+    const tableObjects = entries.map(([name]) => db.table(name));
+    await db.transaction('rw', tableObjects, async () => {
+      for (const [name, rows] of entries) {
+        const table = db.table(name);
+        await table.clear();
+        if (rows.length) await table.bulkAdd(rows);
+      }
+    });
+    await refresh();
+    msg('تمت استعادة ' + entries.length + ' جدول بنجاح');
+  } catch (error) {
+    msg(error?.name === 'ConstraintError'
+      ? 'تعذر الاستيراد: توجد أكواد أو سجلات مكررة في ملف النسخة'
+      : 'ملف النسخة غير صالح أو لا يتوافق مع قاعدة البيانات؛ لم يتم اعتماد الاستعادة');
+  } finally {
+    e.target.value = '';
+  }
+}
 const field=(label,key,type='text',extra={})=><label className="field">{label}<input required={extra.required} type={type} value={form[key]??''} onChange={e=>setForm({...form,[key]:e.target.value})} {...extra}/></label>;
 return <div className={collapsed?'app sidebar-collapsed':'app'}><aside className={(mobile?'side open':'side')+(collapsed?' collapsed':'')}><div className="brand"><div className="brand-icon">س</div><div><b>السمعو</b><small>للمحاسبة والمستودعات</small></div><button className="close" onClick={()=>setMobile(false)}><X/></button></div><nav>{nav.map(([n,k,I])=><button key={k} className={page===k?'active':''} onClick={()=>{setPage(k);setMobile(false)}}><I size={19}/>{n}</button>)}</nav><div className="side-foot">الإصدار التأسيسي 1.0</div></aside><main><header><button className="menu" onClick={()=>setMobile(true)}><Menu/></button><button className="desktop-collapse" title="طي القائمة الجانبية" onClick={()=>setCollapsed(v=>{localStorage.setItem('samou-sidebar-collapsed',v?'0':'1');return !v})}>{collapsed?<PanelRightOpen size={19}/>:<PanelRightClose size={19}/>}</button><div><span className="muted">نظام الإدارة المالية</span><h1>{nav.find(x=>x[1]===page)?.[0]}</h1></div><span className="online">● يعمل محلياً</span></header>{notice&&<div className="notice">{notice}</div>}
 {page==='home'&&<><section className="welcome"><div><span>مرحباً بك في</span><h2>السمعو للمحاسبة والمستودعات</h2><p>ملخص أعمالك محفوظ على هذا الجهاز.</p></div><button className="primary" onClick={()=>{setForm({type:'بيع',date:today(),qty:1,paid:0});setItemSearch('');setModal('invoice')}}><Plus size={18}/> فاتورة جديدة</button></section><div className="stats"><Stat title="مبيعات اليوم" value={totalSales}/><Stat title="مبيعات الشهر" value={monthSales}/><Stat title="قيمة المخزون بالتكلفة" value={stock}/><Stat title="ديون الزبائن" value={contacts.filter(x=>x.type==='زبون').reduce((s,x)=>s+(x.balance||0),0)}/></div><section className="panel"><div className="panel-head"><h3>تنبيهات المخزون</h3><span className="badge">{low.length} مواد</span></div>{low.length?low.slice(0,8).map(x=><div className="alert-row" key={x.id}><span>{x.name}</span><b>المتبقي {x.qty} — الحد الأدنى {x.min}</b></div>):<p className="empty">لا توجد مواد وصلت إلى حد التنبيه.</p>}</section><div className="quick">{[['إضافة مادة','items'],['إضافة زبون أو مورد','contacts'],['عرض الفواتير','invoices'],['النسخ الاحتياطي','settings']].map(([t,k])=><button onClick={()=>setPage(k)}>{t} ←</button>)}</div></>}
