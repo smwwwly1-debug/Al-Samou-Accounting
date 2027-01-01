@@ -199,3 +199,59 @@ tbody tr:hover td{background:#f8fcfb}
   .brand,.side.collapsed .brand{min-width:175px}
   .side nav button{padding:9px 7px;font-size:12px}
 }
+
+
+/* Web app: apply the reference ERP navigation at every viewport size */
+@media (min-width:0px){
+  body{background:#e7ebef}
+  .app{display:block;min-height:100vh;background:#f5f7f9;padding-top:104px}
+  .side,.side.collapsed{
+    position:fixed;inset:0 0 auto 0;width:100%;height:104px;
+    padding:7px 12px;display:flex;flex-direction:row;align-items:center;gap:12px;
+    background:#eef1f3;color:#263746;border:0;border-bottom:1px solid #b9c4cc;
+    box-shadow:0 2px 7px #172b4018;z-index:8;transform:none
+  }
+  .brand,.side.collapsed .brand{padding:0 5px 0 0;gap:8px;min-width:178px}
+  .brand-icon{width:38px;height:38px;border-radius:5px;background:#0876c9;color:#fff}
+  .brand b{font-size:15px;color:#173b57}
+  .brand small{font-size:10px;color:#657786}
+  .side nav{display:flex;flex:1;align-items:center;gap:3px;overflow-x:auto;white-space:nowrap;min-width:0}
+  .side nav button,.side.collapsed nav button{
+    display:flex;justify-content:center;gap:5px;padding:9px 9px;
+    border:1px solid transparent;border-radius:4px;color:#24445e;font-size:12px;
+    background:transparent;white-space:nowrap;flex:0 0 auto
+  }
+  .side nav button.active,.side nav button:hover{color:#075b9b;background:#dcecf8;border-color:#9bc5e5}
+  .side-foot,.side.collapsed .side-foot,.close{display:none!important}
+  main,.sidebar-collapsed main{
+    margin:0!important;width:100%!important;max-width:none;padding:0 16px 16px;
+    min-height:calc(100vh - 104px);background:#f5f7f9
+  }
+  header{height:46px;margin:0 -16px 14px;padding:0 18px;background:#0874bd;color:#fff;border:0;box-shadow:0 2px 4px #0002}
+  header .muted{color:#e2f2ff} header h1{font-size:16px;margin:0;color:#fff}
+  header .online{color:#e3fff3}
+  .desktop-collapse,.menu{display:none!important}
+  .welcome{border-radius:4px;padding:15px 18px;background:linear-gradient(100deg,#126eb0,#248bc5)}
+  .welcome h2{font-size:19px;margin:4px 0}.welcome p{font-size:12px}
+  .stats{gap:9px;margin:11px 0}
+  .stat,.panel{border-radius:4px;box-shadow:none;border:1px solid #cfd8df}
+  .stat{padding:11px 13px}.stat strong{font-size:20px;margin:6px 0 3px}
+  .panel{padding:14px;margin-bottom:11px}.panel h3{font-size:14px}
+  .quick{gap:8px}.quick button{border-radius:4px;text-align:right;background:#fff;border:1px solid #c8d5df;padding:12px;color:#155b8e}
+}
+@media(max-width:760px){
+  .app{padding-top:100px}
+  .side,.side.collapsed{height:100px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px 9px}
+  .brand,.side.collapsed .brand{min-width:0;padding:0;justify-content:center}
+  .brand-icon{width:29px;height:29px;font-size:18px}
+  .brand b{font-size:13px}.brand small{font-size:9px}
+  .side nav{width:100%;overflow-x:auto;justify-content:flex-start;gap:2px}
+  .side nav button,.side.collapsed nav button{font-size:11px;padding:7px 8px}
+  main,.sidebar-collapsed main{padding:0 9px 12px}
+  header{margin:0 -9px 10px;padding:0 11px;height:40px}
+  header h1{font-size:14px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .welcome{padding:13px;gap:10px}
+  .welcome h2{font-size:16px}
+}
