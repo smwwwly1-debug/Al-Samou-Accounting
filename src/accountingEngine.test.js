@@ -37,3 +37,32 @@ test('purchase voucher balances payable against cash', () => {
   assert.equal(entry.debit, 25);
   assert.equal(entry.credit, 25);
 });
+
+
+test('purchase return journal balances when refund differs from inventory cost', () => {
+  const entry = buildInvoiceJournal({
+    id: 9, type: 'مرتجع شراء', date: '2026-01-02',
+    total: 120, paid: 20, contactId: 12, costOfGoods: 100
+  });
+  assert.equal(entry.debit, 120);
+  assert.equal(entry.credit, 120);
+  assert.deepEqual(entry.lines.map(x => [x.accountCode, x.debit, x.credit]), [
+    ['1000', 20, 0],
+    ['2000', 100, 0],
+    ['1200', 0, 100],
+    ['4090', 0, 20]
+  ]);
+});
+
+test('purchase return with a refund equal to inventory cost does not double-credit returns', () => {
+  const entry = buildInvoiceJournal({
+    id: 10, type: 'مرتجع شراء', date: '2026-01-03',
+    total: 80, paid: 80, contactId: 12, costOfGoods: 80
+  });
+  assert.equal(entry.debit, 80);
+  assert.equal(entry.credit, 80);
+  assert.deepEqual(entry.lines.map(x => [x.accountCode, x.debit, x.credit]), [
+    ['1000', 80, 0],
+    ['1200', 0, 80]
+  ]);
+});
