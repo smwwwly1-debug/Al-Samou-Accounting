@@ -66,3 +66,47 @@ test('purchase return with a refund equal to inventory cost does not double-cred
     ['1200', 0, 80]
   ]);
 });
+
+
+test('trial balance aggregates posted entries and ignores drafts', async () => {
+  const { buildTrialBalance } = await import('./accountingEngine.js');
+  const result = buildTrialBalance([
+    { status: 'posted', date: '2026-01-01', lines: [{ accountCode: '1000', debit: 100 }, { accountCode: '4000', credit: 100 }] },
+    { status: 'draft', date: '2026-01-02', lines: [{ accountCode: '1000', debit: 50 }, { accountCode: '4000', credit: 50 }] }
+  ], [{ code: '1000', name: 'الصندوق' }]);
+  assert.equal(result.debit, 100);
+  assert.equal(result.credit, 100);
+  assert.equal(result.balanced, true);
+  assert.equal(result.rows[0].accountName, 'الصندوق');
+});
+
+test('general ledger returns a chronological running debit-credit balance', async () => {
+  const { buildGeneralLedger } = await import('./accountingEngine.js');
+  const result = buildGeneralLedger([
+    { id: 1, status: 'posted', date: '2026-01-01', lines: [{ accountCode: '1000', debit: 100, credit: 0 }] },
+    { id: 2, status: 'posted', date: '2026-01-02', lines: [{ accountCode: '1000', debit: 0, credit: 30 }] }
+  ], '1000');
+  assert.deepEqual(result.map(row => row.balance), [100, 70]);
+});
+
+test('income statement and balance sheet calculate from account types', async () => {
+  const { buildIncomeStatement, buildBalanceSheet } = await import('./accountingEngine.js');
+  const accounts = [
+    { code: '1000', name: 'Cash', type: 'asset' },
+    { code: '3000', name: 'Capital', type: 'equity' },
+    { code: '4000', name: 'Sales', type: 'revenue' },
+    { code: '5000', name: 'Expense', type: 'expense' }
+  ];
+  const entries = [{ status: 'posted', date: '2026-01-01', lines: [
+    { accountCode: '1000', debit: 150, credit: 0 },
+    { accountCode: '3000', debit: 0, credit: 100 },
+    { accountCode: '4000', debit: 0, credit: 100 },
+    { accountCode: '5000', debit: 50, credit: 0 }
+  ] }];
+  const income = buildIncomeStatement(entries, accounts);
+  assert.equal(income.netIncome, 50);
+  const sheet = buildBalanceSheet(entries, accounts);
+  assert.equal(sheet.totalAssets, 150);
+  assert.equal(sheet.totalLiabilities + sheet.totalEquity, 150);
+  assert.equal(sheet.balanced, true);
+});
