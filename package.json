@@ -1,6 +1,6 @@
 {
   "name": "al-samou-accounting",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -29,7 +29,7 @@
   },
   "build": {
     "appId": "com.alsamou.accounting",
-    "productName": "Al-Samou Accounting",
+    "productName": "السمعو - ويندوز الإصدار الملكي",
     "directories": {
       "output": "release"
     },
@@ -48,7 +48,7 @@
           ]
         }
       ],
-      "artifactName": "Al-Samou-Accounting-Setup.${ext}"
+      "artifactName": "Al-Samou-Windows-Royal-Edition-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
