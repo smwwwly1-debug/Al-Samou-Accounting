@@ -12,7 +12,7 @@ function createWindow() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#0b1726',
-    title: 'السمعو للمحاسبة والمستودعات',
+    title: 'السمعو — ويندوز الإصدار الملكي',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
