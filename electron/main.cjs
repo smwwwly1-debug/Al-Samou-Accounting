@@ -12,7 +12,7 @@ function createWindow() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#0b1726',
-    title: 'السمعو — ويندوز الإصدار الملكي',
+    title: app.getName(),
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -43,7 +43,8 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  app.setAppUserModelId('com.alsamou.accounting');
+  const editionId = app.getName().includes('العادية') ? 'standard' : 'royal';
+  app.setAppUserModelId(`com.alsamou.accounting.${editionId}`);
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
