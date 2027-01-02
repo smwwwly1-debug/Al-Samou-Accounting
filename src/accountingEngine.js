@@ -162,3 +162,38 @@ export function buildBalanceSheet(entries, accounts = [], options = {}) {
   const totalEquity = n(sum(groups.equity) + buildIncomeStatement(entries, accounts, options).netIncome);
   return { ...groups, totalAssets, totalLiabilities, totalEquity, balanced: totalAssets === n(totalLiabilities + totalEquity) };
 }
+
+
+export function buildCashFlowStatement(entries, accounts = [], options = {}) {
+  const cashCodes = new Set((options.cashAccountCodes || [ACCOUNT_CODES.CASH]).map(String));
+  const accountMap = new Map(accounts.map(account => [String(account.code), account]));
+  const totals = {
+    operating: { inflows: 0, outflows: 0, net: 0, rows: [] },
+    investing: { inflows: 0, outflows: 0, net: 0, rows: [] },
+    financing: { inflows: 0, outflows: 0, net: 0, rows: [] }
+  };
+  for (const entry of (entries || []).filter(item => item?.status === 'posted' &&
+    (!options.from || item.date >= options.from) && (!options.to || item.date <= options.to))) {
+    const lines = entry.lines || [];
+    const cashLines = lines.filter(line => cashCodes.has(String(line.accountCode)));
+    if (!cashLines.length) continue;
+    const movement = n(cashLines.reduce((sum, line) => sum + n(line.debit || 0) - n(line.credit || 0), 0));
+    if (!movement) continue;
+    const counterpart = lines.find(line => !cashCodes.has(String(line.accountCode)));
+    const account = accountMap.get(String(counterpart?.accountCode || ''));
+    const requested = account?.cashFlowActivity || account?.cashFlowType;
+    const activity = ['operating', 'investing', 'financing'].includes(requested)
+      ? requested
+      : (['equity'].includes(String(account?.type || '').toLowerCase()) ||
+         ['حقوق ملكية', 'رأس مال'].includes(account?.type) ? 'financing'
+        : (account?.isNonCurrentAsset ? 'investing' : 'operating'));
+    const bucket = totals[activity];
+    const amount = Math.abs(movement);
+    if (movement > 0) bucket.inflows = n(bucket.inflows + amount);
+    else bucket.outflows = n(bucket.outflows + amount);
+    bucket.net = n(bucket.net + movement);
+    bucket.rows.push({ date: entry.date, description: entry.description || '', source: entry.source || '', accountCode: counterpart?.accountCode || '', accountName: account?.name || counterpart?.accountCode || '', amount: movement });
+  }
+  const netChange = n(Object.values(totals).reduce((sum, group) => sum + group.net, 0));
+  return { ...totals, netChange, cashAccountCodes: [...cashCodes] };
+}
