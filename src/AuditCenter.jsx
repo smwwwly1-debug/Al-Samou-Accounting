@@ -1,0 +1,15 @@
+import React,{useEffect,useMemo,useState}from'react';
+import{db}from'./db.js';
+import{RefreshCw,Download,Search,ClipboardList}from'lucide-react';
+export default function AuditCenter(){
+ const[rows,setRows]=useState([]),[query,setQuery]=useState(''),[from,setFrom]=useState(''),[to,setTo]=useState(''),[busy,setBusy]=useState(false);
+ async function load(){setBusy(true);try{setRows((await db.audit.toArray()).sort((a,b)=>String(b.date||b.createdAt||'').localeCompare(String(a.date||a.createdAt||''))))}finally{setBusy(false)}}
+ useEffect(()=>{load()},[]);
+ const filtered=useMemo(()=>rows.filter(x=>{const d=String(x.date||x.createdAt||'').slice(0,10),q=query.trim().toLowerCase();return(!from||d>=from)&&(!to||d<=to)&&(!q||[x.action,x.entity,x.details,x.userId,x.entityId].some(v=>String(v??'').toLowerCase().includes(q)))}),[rows,query,from,to]);
+ function exportCsv(){const fields=['date','action','entity','entityId','userId','details'];const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv='\uFEFF'+[fields.join(','),...filtered.map(r=>fields.map(k=>quote(r[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='al-samou-audit.csv';a.click();URL.revokeObjectURL(url)}
+ return <section className="panel"><div className="panel-head"><div><h2><ClipboardList size={20}/> سجل التدقيق</h2><p className="muted">تتبع العمليات المسجلة داخل النظام مع البحث والتصفية والتصدير.</p></div><div className="actions"><button className="secondary" onClick={load} disabled={busy}><RefreshCw size={16}/> تحديث</button><button className="primary" onClick={exportCsv} disabled={!filtered.length}><Download size={16}/> تصدير CSV</button></div></div>
+ <div className="form-grid"><label className="field">بحث<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="العملية أو التفاصيل أو رقم السجل"/></label><label className="field">من تاريخ<input type="date" value={from} onChange={e=>setFrom(e.target.value)}/></label><label className="field">إلى تاريخ<input type="date" value={to} onChange={e=>setTo(e.target.value)}/></label></div>
+ <div className="stats"><div className="stat"><span>كل العمليات المسجلة</span><strong>{rows.length}</strong></div><div className="stat"><span>نتائج التصفية</span><strong>{filtered.length}</strong></div></div>
+ <div className="table-wrap"><table><thead><tr><th>التاريخ والوقت</th><th>العملية</th><th>النوع</th><th>رقم السجل</th><th>التفاصيل</th></tr></thead><tbody>{filtered.map((r,i)=><tr key={r.id||i}><td>{new Date(r.date||r.createdAt).toLocaleString('ar')}</td><td>{r.action||'—'}</td><td>{r.entity||'—'}</td><td>{r.entityId??'—'}</td><td>{r.details||'—'}</td></tr>)}{!filtered.length&&<tr><td colSpan="5" className="empty">لا توجد عمليات مطابقة. سيظهر هنا ما يسجله النظام من عمليات.</td></tr>}</tbody></table></div>
+ </section>
+}
