@@ -1,8 +1,0 @@
-{
-  "appId": "com.alsamou.keygenerator",
-  "appName": "مولد أكواد السمعو",
-  "webDir": "dist/keygen-app",
-  "server": {
-    "androidScheme": "https"
-  }
-}
