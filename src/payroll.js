@@ -1,0 +1,1 @@
+export function computePayroll({baseSalary,allowances=0,deductions=0}){const base=Number(baseSalary),extra=Number(allowances),less=Number(deductions);if(![base,extra,less].every(Number.isFinite)||base<0||extra<0||less<0||less>=base+extra)throw new Error('INVALID_PAYROLL');return{baseSalary:base,allowances:extra,deductions:less,net:Math.round((base+extra-less)*100)/100}}
