@@ -29,6 +29,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Run accounting and application tests
+        run: npm test
       - name: Build Windows installer
         run: npm run dist:win
         env:
@@ -36,8 +38,12 @@ jobs:
       - name: Publish installer release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Al-Samou Accounting v1.0.${{ github.run_number }}
+          tag_name: royal-v2.0.${{ github.run_number }}
+          name: ويندوز الإصدار الملكي | السمعو v2.0.${{ github.run_number }}
           target_commitish: main
-          files: release/Al-Samou-Accounting-Setup.exe
+          files: release/Al-Samou-Windows-Royal-Edition-Setup.exe
+          body: |
+            إصدار Windows الملكي من السمعو للمحاسبة والمستودعات.
+            يتضمن تحسينات وإصلاحات هذه الدفعة. راجع سجل المستودع وتقرير التدقيق لمعرفة حدود الميزات الحالية.
+            نظام التشغيل: Windows x64.
           fail_on_unmatched_files: true
