@@ -110,3 +110,29 @@ test('income statement and balance sheet calculate from account types', async ()
   assert.equal(sheet.totalLiabilities + sheet.totalEquity, 150);
   assert.equal(sheet.balanced, true);
 });
+
+
+test('cash flow statement summarizes posted cash movements by activity', async () => {
+  const { buildCashFlowStatement } = await import('./accountingEngine.js');
+  const accounts = [
+    { code: '4000', name: 'Sales', type: 'revenue' },
+    { code: '1500', name: 'Equipment', type: 'asset', isNonCurrentAsset: true },
+    { code: '3000', name: 'Capital', type: 'equity' }
+  ];
+  const entries = [
+    { status: 'posted', date: '2026-01-01', source: 'sale', lines: [
+      { accountCode: '1000', debit: 100, credit: 0 }, { accountCode: '4000', debit: 0, credit: 100 }
+    ] },
+    { status: 'posted', date: '2026-01-02', source: 'equipment', lines: [
+      { accountCode: '1500', debit: 40, credit: 0 }, { accountCode: '1000', debit: 0, credit: 40 }
+    ] },
+    { status: 'draft', date: '2026-01-03', lines: [
+      { accountCode: '1000', debit: 500, credit: 0 }, { accountCode: '3000', debit: 0, credit: 500 }
+    ] }
+  ];
+  const result = buildCashFlowStatement(entries, accounts);
+  assert.equal(result.operating.net, 100);
+  assert.equal(result.investing.net, -40);
+  assert.equal(result.financing.net, 0);
+  assert.equal(result.netChange, 60);
+});
