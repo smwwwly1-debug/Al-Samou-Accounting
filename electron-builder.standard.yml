@@ -1,0 +1,22 @@
+appId: com.alsamou.accounting.standard
+productName: السمعو - ويندوز الإصدار العادي
+directories:
+  output: release/standard
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: Al-Samou-Windows-Standard-Edition-Setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: السمعو للمحاسبة والمستودعات - العادية
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
