@@ -2,9 +2,21 @@ name: Build Windows installer
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'electron/**'
+      - 'app.html'
+      - 'vite.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'icon.svg'
+      - '.github/workflows/build-windows.yml'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: windows-installer
+  cancel-in-progress: true
 jobs:
   build-windows:
     runs-on: windows-latest
