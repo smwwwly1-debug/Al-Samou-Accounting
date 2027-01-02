@@ -8,7 +8,6 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "android:sync": "vite build --config vite.android.config.js && node -e \"require('node:fs').copyFileSync('dist/app.html','dist/index.html')\" && cap sync android",
     "build:keygen": "vite build --config keygen-app/vite.config.js",
     "test": "node --test src/*.test.js",
     "desktop:dev": "npm run build && electron .",
@@ -18,9 +17,7 @@
     "dexie": "^4.0.8",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "@capacitor/core": "^6.2.0",
-    "@capacitor/android": "^6.2.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
@@ -28,7 +25,6 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "vite": "^6.0.7",
-    "@capacitor/cli": "^6.2.0",
     "electron": "^34.0.0",
     "electron-builder": "^25.1.8"
   },
