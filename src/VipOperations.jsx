@@ -2,7 +2,7 @@ import React,{useEffect,useState}from'react';
 import{db,today,money}from'./db.js';
 import{makeJournalEntry}from'./accountingEngine.js';
 import{Users,Wallet,Boxes,Wrench,Truck,Plus,RefreshCw,CheckCircle2}from'lucide-react';
-export function computePayroll({baseSalary,allowances=0,deductions=0}){const base=Number(baseSalary),extra=Number(allowances),less=Number(deductions);if(![base,extra,less].every(Number.isFinite)||base<0||extra<0||less<0||less>base+extra)throw new Error('INVALID_PAYROLL');return{baseSalary:base,allowances:extra,deductions:less,net:Math.round((base+extra-less)*100)/100}}
+import{computePayroll}from'./payroll.js';
 const n=v=>Number(v)||0;
 export default function VipOperations(){
  const[tab,setTab]=useState('employees'),[employees,setEmployees]=useState([]),[payroll,setPayroll]=useState([]),[assets,setAssets]=useState([]),[maintenance,setMaintenance]=useState([]),[distribution,setDistribution]=useState([]),[items,setItems]=useState([]),[contacts,setContacts]=useState([]),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
