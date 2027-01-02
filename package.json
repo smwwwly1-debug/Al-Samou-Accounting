@@ -10,7 +10,11 @@
     "build:keygen": "vite build --config keygen-app/vite.config.js",
     "test": "node --test src/*.test.js",
     "desktop:dev": "npm run build && electron .",
-    "dist:win": "npm run build && electron-builder --win nsis --x64"
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "build:royal": "vite build --mode royal",
+    "build:standard": "vite build --mode standard",
+    "dist:win:royal": "npm run build:royal && electron-builder --win nsis --x64 --config electron-builder.royal.yml",
+    "dist:win:standard": "npm run build:standard && electron-builder --win nsis --x64 --config electron-builder.standard.yml"
   },
   "dependencies": {
     "dexie": "^4.0.8",
