@@ -126,3 +126,42 @@ db.version(5).stores({
   backupSchedules: '++id,active,nextRunAt',
   warehouseStocks: '++id,&[warehouseId+itemId],warehouseId,itemId,updatedAt'
 });
+
+ // Version 6 adds HR, payroll, fixed assets, maintenance and distribution workflows.
+ db.version(6).stores({
+  items: '++id,&code,&barcode,name,category,updatedAt',
+  contacts: '++id,name,type,phone',
+  invoices: '++id,number,type,contactId,date',
+  movements: '++id,itemId,date,type,reference,warehouseId',
+  vouchers: '++id,type,contactId,date,number',
+  settings: '&key',
+  users: '++id,&username,role,active',
+  audit: '++id,date,action,entity,entityId,userId',
+  stockCounts: '++id,date,status,warehouseId,itemId',
+  accounts: '++id,&code,name,type,parentCode,active',
+  journalEntries: '++id,&number,date,source,sourceId,status',
+  journalLines: '++id,entryId,accountCode,contactId,itemId,warehouseId,costCenterId,currencyCode',
+  warehouses: '++id,&code,name,active,branchId',
+  transfers: '++id,number,date,fromWarehouseId,toWarehouseId,status,itemId',
+  returns: '++id,number,type,invoiceId,date,contactId,status',
+  orders: '++id,number,type,date,contactId,status',
+  currencies: '&code,name,active',
+  costCenters: '++id,&code,name,active',
+  productionOrders: '++id,number,date,productItemId,status',
+  cashboxes: '++id,&code,name,currencyCode,active',
+  companies: '++id,&code,name,taxNumber,active',
+  branches: '++id,&code,name,companyId,active',
+  documents: '++id,title,category,createdAt',
+  tasks: '++id,title,status,dueDate,assignee',
+  notifications: '++id,type,status,createdAt',
+  loginSessions: '++id,userId,startedAt,endedAt',
+  stockBatches: '++id,itemId,batchNumber,expiryDate,warehouseId',
+  installments: '++id,contactId,invoiceId,dueDate,status',
+  backupSchedules: '++id,active,nextRunAt',
+  warehouseStocks: '++id,&[warehouseId+itemId],warehouseId,itemId,updatedAt',
+  employees: '++id,employeeNo,name,department,active',
+  payrollRuns: '++id,number,employeeId,date,status',
+  assets: '++id,assetCode,name,category,status',
+  maintenanceOrders: '++id,number,assetId,date,status',
+  distributionOrders: '++id,number,contactId,date,status'
+ });
