@@ -1,6 +1,7 @@
 import Dexie from 'dexie';
 
-export const db = new Dexie('AlSamouAccounting');
+const edition = import.meta.env.VITE_EDITION === 'standard' ? 'Standard' : 'Royal';
+export const db = new Dexie(`AlSamouAccounting-${edition}`);
 
 db.version(1).stores({
   items: '++id,&code,&barcode,name,category,updatedAt',
