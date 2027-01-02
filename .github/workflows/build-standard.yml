@@ -1,0 +1,41 @@
+name: Build Standard Windows installer
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'electron/**'
+      - 'app.html'
+      - 'vite.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.env.standard'
+      - 'electron-builder.standard.yml'
+      - '.github/workflows/build-standard.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: windows-standard-installer
+  cancel-in-progress: true
+jobs:
+  build-standard:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Build independent Standard installer
+        run: npm run dist:win:standard
+      - name: Publish Standard installer
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: standard-v2.0.${{ github.run_number }}
+          name: ويندوز الإصدار العادي | السمعو v2.0.${{ github.run_number }}
+          target_commitish: main
+          files: release/standard/Al-Samou-Windows-Standard-Edition-Setup.exe
+          body: إصدار Windows العادي المستقل من السمعو للمحاسبة والمستودعات. Windows x64.
+          fail_on_unmatched_files: true
