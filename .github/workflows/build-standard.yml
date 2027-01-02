@@ -30,6 +30,8 @@ jobs:
       - run: npm test
       - name: Build independent Standard installer
         run: npm run dist:win:standard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish Standard installer
         uses: softprops/action-gh-release@v2
         with:
