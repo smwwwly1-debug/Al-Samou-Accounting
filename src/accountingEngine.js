@@ -66,10 +66,12 @@ export function buildInvoiceJournal(invoice, options = {}) {
     const cost = n(invoice.costOfGoods || 0);
     if (cost > 0) { add(stock, cost, 0); add(options.cogsAccountCode || ACCOUNT_CODES.COGS, 0, cost); }
   } else {
-    add(options.purchaseReturnsAccountCode || ACCOUNT_CODES.PURCHASE_RETURNS, 0, total);
+    const returnedCost = n(invoice.costOfGoods ?? total);
     if (paid) add(cash, paid, 0);
     if (due) add(payable, due, 0);
-    add(stock, 0, n(invoice.costOfGoods || total));
+    if (returnedCost > 0) add(stock, 0, returnedCost);
+    if (total > returnedCost) add(options.purchaseReturnsAccountCode || ACCOUNT_CODES.PURCHASE_RETURNS, 0, n(total - returnedCost));
+    else if (returnedCost > total) add(options.purchaseReturnsAccountCode || ACCOUNT_CODES.PURCHASE_RETURNS, n(returnedCost - total), 0);
   }
   return makeJournalEntry({ date: invoice.date, source: 'invoice', sourceId: invoice.id, description: invoice.number || 'Invoice', lines });
 }
