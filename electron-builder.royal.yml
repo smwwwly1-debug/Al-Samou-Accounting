@@ -1,0 +1,22 @@
+appId: com.alsamou.accounting.royal
+productName: السمعو - ويندوز الإصدار الملكي
+directories:
+  output: release/royal
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: Al-Samou-Windows-Royal-Edition-Setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: السمعو للمحاسبة والمستودعات - الملكية
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
