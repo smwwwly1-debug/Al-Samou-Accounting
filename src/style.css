@@ -255,3 +255,37 @@ tbody tr:hover td{background:#f8fcfb}
   .welcome{padding:13px;gap:10px}
   .welcome h2{font-size:16px}
 }
+
+/* v1.1 workspace and low-glare desktop refinement */
+:root{font-family:Tajawal,Arial,sans-serif;color:#202b35;background:#f1f3f2}
+body,main{background:#f1f3f2;color:#202b35}
+.side{background:#172b32;border-left:1px solid #294047}
+.brand-icon{background:#b9d8ce;color:#163a36}
+.side nav button.active,.side nav button:hover{background:#294b4a;color:#f4fbf8}
+header{border-bottom-color:#dce4e0}header h1{color:#203b3b}
+.stat,.panel{border-color:#e1e8e4;box-shadow:0 4px 16px rgba(27,55,48,.035)}
+.stat strong{color:#234b46}.primary{background:#b9d8ce;color:#163a36}
+.workspace{display:grid;gap:18px;padding-bottom:22px}
+.workspace-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 28px;border:1px solid #dce7e1;border-radius:18px;background:linear-gradient(120deg,#e2eee8,#f8faf8);color:#203b3b}
+.workspace-eyebrow{font-size:12px;color:#55766b;font-weight:700}.workspace-hero h2{font-size:26px;margin:6px 0}.workspace-hero p{margin:0;color:#657a73}
+.workspace-shortcut{border:1px solid #c7d9d0;border-radius:9px;padding:8px 12px;color:#4f6c62;font-size:12px;white-space:nowrap}
+.workspace-search{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dce6e0;border-radius:12px;padding:0 15px;color:#648077}
+.workspace-search input{width:100%;border:0;outline:0;background:transparent;padding:15px 0;font:inherit;color:#203b3b}
+.workspace-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.workspace-metric{display:grid;gap:8px;text-align:right;padding:17px 18px;border:1px solid #e0e8e3;border-radius:13px;background:#fff;color:#53675f;font:inherit;cursor:pointer}
+.workspace-metric strong{font-size:27px;color:#244b43}.workspace-metric small{display:flex;align-items:center;gap:6px;color:#7b8d85;font-size:12px}
+.workspace-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.workspace-panel{min-width:0;background:#fff;border:1px solid #e0e8e3;border-radius:14px;padding:19px}
+.workspace-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.workspace-panel-head h3{display:flex;align-items:center;gap:8px;margin:0;color:#29483f;font-size:17px}.workspace-panel-head>span{font-size:12px;color:#7b8c84}
+.workspace-add{display:flex;gap:8px;margin-bottom:12px}.workspace-add input,.workspace-note{width:100%;border:1px solid #dce6e0;border-radius:9px;background:#fbfcfb;padding:11px;font:inherit;color:#263d35;outline-color:#92b9aa}
+.workspace-task{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #edf1ee;color:#40574e}.workspace-task>span{flex:1;overflow-wrap:anywhere}.workspace-task.done>span{text-decoration:line-through;color:#9aa8a1}
+.task-check,.task-delete{width:29px;height:29px;display:grid;place-items:center;border:1px solid #dce6e0;border-radius:8px;background:#fff;color:#54776a;cursor:pointer}.task-delete{color:#a16a63}
+.workspace-note{min-height:174px;resize:vertical;line-height:1.8}.workspace-hint{font-size:12px;color:#84938c;line-height:1.7}
+.workspace-exports{display:flex;flex-wrap:wrap;gap:9px}
+.workspace-result{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-top:1px solid #edf1ee;background:#fff;text-align:right;color:#45655a;cursor:pointer}
+.workspace-result span{display:grid;gap:4px;flex:1;min-width:0}.workspace-result small{color:#819088;white-space:normal}.workspace-result b{color:#2e4d42}.workspace-result:hover{background:#f6faf7}
+.workspace-add button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:1050px){.workspace-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.workspace-columns{grid-template-columns:1fr}.workspace-hero{align-items:flex-start;flex-direction:column}.workspace-shortcut{display:none}}
+@media(max-width:480px){.workspace-metrics{grid-template-columns:1fr 1fr}.workspace-metric{padding:13px}.workspace-exports{display:grid}.workspace-exports button{width:100%}.workspace-panel{padding:14px}}
