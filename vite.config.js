@@ -6,11 +6,6 @@ export default defineConfig({
   plugins:[react()],
   base:'./',
   build:{
-    rollupOptions:{
-      input:{
-        website:resolve(process.cwd(),'index.html'),
-        app:resolve(process.cwd(),'app.html')
-      }
-    }
+    rollupOptions:{input:{app:resolve(process.cwd(),'app.html')}}
   }
 });
